@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+node_modules/
+dist/
+package-lock.json
+*.egg-info/
+.venv/
+venv/
+reports/
+.vite/

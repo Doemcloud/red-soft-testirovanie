@@ -1,0 +1,40 @@
+services:
+  olga:
+    build: ./olga
+    container_name: rst-olga
+    ports:
+      - "8080:8080"
+    environment:
+      DB_PATH:   /data/rst.db
+      EGOR_URL:  http://egor:8001
+      OLGA_URL:  http://olga:8080
+    volumes:
+      - rst-data:/data
+      - ./agent:/app/agent:ro
+    depends_on:
+      - egor
+    restart: unless-stopped
+
+  egor:
+    build: ./egor
+    container_name: rst-egor
+    ports:
+      - "8001:8001"
+    environment:
+      REPORTS_DIR: /reports
+    volumes:
+      - rst-reports:/reports
+    restart: unless-stopped
+
+  maria:
+    build: ./maria
+    container_name: rst-maria
+    ports:
+      - "3000:80"
+    depends_on:
+      - olga
+    restart: unless-stopped
+
+volumes:
+  rst-data:
+  rst-reports:
